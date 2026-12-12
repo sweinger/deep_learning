@@ -1,0 +1,14 @@
+# Environment for transformer_from_scratch.ipynb (PyTorch).
+# Verified on Python 3.13.5, macOS (Apple silicon).
+#
+#   uv venv --python 3.13
+#   uv pip install -r requirements/torch.txt
+#
+# No package index is set on purpose: use your usual one (or `--index-url ...` on the command line).
+# The numpy-only notebook (vanilla_rnn.ipynb) also runs in this environment.
+torch==2.13.0
+numpy==2.5.2
+datasets==5.2.0
+transformers==5.24.1
+jupyterlab==4.6.3
+ipykernel==7.3.0

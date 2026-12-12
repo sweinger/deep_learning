@@ -1,0 +1,33 @@
+# Environment for the TensorFlow notebooks: neural_network.ipynb, classification_transformer.ipynb.
+# Verified on Python 3.12.3, macOS (Apple silicon).
+# TensorFlow 2.18 supports Python 3.9-3.12 only, so this cannot share an environment with
+# requirements/torch.txt (Python 3.13).
+#
+#   uv venv --python 3.12
+#   uv pip install -r requirements/tf.txt
+#
+# No package index is set on purpose: use your usual one (or `--index-url ...` on the command line).
+# The numpy-only notebook (vanilla_rnn.ipynb) also runs in this environment.
+tensorflow==2.18.1
+# TensorFlow 2.18 sets no upper bound on Keras, so an unpinned install drifts to newer releases.
+keras==3.16.0
+tensorflow-datasets==4.9.10
+# tensorflow-datasets imports importlib_resources at runtime but only declares it for Python < 3.9,
+# so `tfds.load` fails with ModuleNotFoundError without this.
+importlib-resources==7.1.0
+# Keep tensorflow-metadata at 1.17.x: newer releases need protobuf 6, TensorFlow 2.18 requires
+# protobuf 5, and `import tensorflow_datasets` then fails with a protobuf version error.
+tensorflow-metadata==1.17.1
+# neural_network.ipynb calls np.product, which was removed in NumPy 2.0. TensorFlow 2.18 allows
+# up to 2.0.x, so pin NumPy 1.x (or change that call to np.prod and drop this pin).
+numpy==1.26.4
+# pyarrow (pulled in by tensorflow-datasets): 26.0.1 refuses to import under NumPy 1.x; 21.0.0 is the
+# newest release checked that works.
+pyarrow==21.0.0
+# scikit-learn 1.9+ requires an n_classes argument in DecisionBoundaryDisplay, which
+# neural_network.ipynb does not pass.
+scikit-learn==1.6.1
+matplotlib==3.11.2
+tabulate==0.10.0
+jupyterlab==4.6.7
+ipykernel==7.4.0
